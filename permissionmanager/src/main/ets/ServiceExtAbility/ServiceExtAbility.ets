@@ -15,7 +15,6 @@
 
 import extension from '@ohos.app.ability.ServiceExtensionAbility';
 import display from '@ohos.display';
-import deviceInfo from '@ohos.deviceInfo';
 import { Want } from '@kit.AbilityKit';
 import { Log } from '../common/utils/utils';
 import { GrantDialogModel } from './GrantDialogModel';
@@ -37,12 +36,6 @@ export default class ServiceExtensionAbility extends extension {
   */
   onRequest(want: Want, startId: number): void {
     Log.info('ServiceExtensionAbility onRequest. start id is ' + startId);
-    if (deviceInfo.deviceType === 'wearable') {
-      this.context.terminateSelf();
-      Log.info('ServiceExtensionAbility terminateSelf');
-      return;
-    }
-
     try {
       let dis = display.getDefaultDisplaySync();
       let navigationBarRect: display.Rect = {

@@ -244,6 +244,7 @@ export default class Constants {
     // permission flag
     public static PERMISSION_DEFAULT = 0;
     public static PERMISSION_FLAG = 2;
+    public static PERMISSION_USER_SET = 1;
     public static PERMISSION_SYSTEM_FIXED = 4;
     public static PERMISSION_COMPONENT_SET = 16;
     public static PERMISSION_POLICY_FIXED = 32;

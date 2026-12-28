@@ -25,6 +25,7 @@ import { PermissionGroupManager } from '../common/permissionGroupManager/Permiss
 import rpc from '@ohos.rpc';
 import window from '@ohos.window';
 import display from '@ohos.display';
+import deviceInfo from '@ohos.deviceInfo';
 import pasteboard from '@ohos.pasteboard';
 import common from '@ohos.app.ability.common';
 import osAccount from '@ohos.account.osAccount';
@@ -242,7 +243,7 @@ export class GrantDialogModel extends BaseModel {
       Log.info('moveWindowTo end.');
       await win.resize(rect.width, rect.height);
       Log.info('resize end.');
-      await win.loadContent('pages/dialogPlus', storage);
+      await win.loadContent(deviceInfo.deviceType === 'wearable' ? 'pages/dialogWatch' : 'pages/dialogPlus', storage);
       win.setWindowBackgroundColor(BG_COLOR);
       await win.showWindow();
       Log.info('showWindow end.');
@@ -405,7 +406,9 @@ export class GrantDialogModel extends BaseModel {
         result = await this.grantPermissionWithResult(permission, flag, callerAppInfo.tokenId, atManager);
       }
       if (permissionOption === PermissionOption.REVOKE) {
-        result = await this.revokePermissionWithResult(permission, flag, callerAppInfo.tokenId, atManager);
+        // A watch has no page to change the answer later, so the app may ask again.
+        result = await this.revokePermissionWithResult(permission,
+          deviceInfo.deviceType === 'wearable' ? Constants.PERMISSION_USER_SET : flag, callerAppInfo.tokenId, atManager);
       }
       Log.info(`permission: ${permission}, opt: ${permissionOption}, result: ${result.operationResult}.`);
       if (result.operationResult === Constants.RESULT_SUCCESS && permissionOption !== PermissionOption.SKIP) {

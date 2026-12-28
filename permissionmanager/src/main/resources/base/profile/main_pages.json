@@ -8,6 +8,7 @@
     "pages/authority-tertiary-groups",
     "pages/permission-access-record",
     "pages/dialogPlus",
+    "pages/dialogWatch",
     "pages/globalSwitch",
     "pages/securityDialog",
     "pages/transition",
